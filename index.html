@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AVEMDXB</title>
+<meta name="description" content="AVEMDXB designs numbered, hand-finished wall clocks and objects in Dubai: steel, walnut, brass, leather and stone, with German movements.">
+<meta property="og:title" content="AVEMDXB">
+<meta property="og:description" content="Numbered wall clocks and objects, designed and finished in Dubai.">
+<meta name="claude:search" content="A portfolio website for a Dubai brand of luxury wall clocks, desk clocks, watch boxes and home objects. Visitors browse collections and product pages and send an enquiry through a contact form. Black, ivory and gold, in the style of a high-end watch or furniture boutique site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f1eb;--paper:#fbfaf7;--ink:#141210;--mute:#5d574f;--line:#d9d3c8;--blk:#0f0e0d;--gold:#a8822f;--gold2:#c9a659;--wall:#e6e1d8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand b{font-family:Jost,Futura,system-ui,sans-serif;font-weight:500;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.4vw,58px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.blk{background:var(--blk);color:#efe9df}.blk .mute{color:#b7ada0}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.note{font-size:13px;color:var(--mute);background:#ebe5d9;padding:8px max(5vw,16px);text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer;border-radius:2px;font-weight:500}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn:hover{filter:brightness(1.12)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;min-height:68px;padding-inline:max(5vw,16px);max-width:1340px;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{height:40px;mix-blend-mode:multiply}
+.brand b{font-size:20px;letter-spacing:.04em}
+nav.main{display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{padding:10px 12px;text-decoration:none;color:var(--mute)}
+nav.main a.on,nav.main a:hover{color:var(--ink)}
+.tools{display:flex;gap:8px;align-items:center}
+select{min-height:44px;border:1px solid var(--line);background:var(--paper);padding:0 8px;border-radius:2px}
+.bagbtn{white-space:nowrap;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:none;cursor:pointer;border-radius:2px}
+.menu{display:none}
+@media(max-width:860px){nav.main{display:none;position:absolute;left:0;right:0;top:68px;background:var(--paper);flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid var(--line)}nav.main.open{display:flex}.menu{display:inline-flex;min-height:44px;align-items:center;padding:0 12px;border:1px solid var(--line);background:none;cursor:pointer}.brand b{font-size:17px}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(78vh,720px)}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:clamp(32px,6vw,80px) max(5vw,16px)}
+.hero .pic{background:#2a2724;position:relative;overflow:hidden}
+.hero .pic img{width:100%;height:100%;object-fit:cover}
+.hero .tag{position:absolute;left:20px;bottom:20px;background:rgba(15,14,13,.82);color:#efe9df;padding:12px 16px;font-size:14px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .pic{aspect-ratio:4/4.4}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px}
+.facts b{display:block;font:500 34px/1.1 Jost,sans-serif;color:var(--gold2)}
+/* grid of clocks */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:clamp(18px,2.5vw,32px)}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:10px}
+.card .im{background:var(--wall);aspect-ratio:1;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .im img{transform:scale(1.04)}
+.card .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h3{font-size:22px}
+.card .p{font-weight:600}
+.card .s{font-size:14px;color:var(--mute)}
+.badge{display:inline-block;font-size:13px;border:1px solid var(--line);padding:2px 8px;border-radius:20px;color:var(--mute)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,40px)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--paper);cursor:pointer;border-radius:30px}
+.filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* lines */
+.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px;background:#2b2825}
+.lines a{background:var(--blk);padding:28px;text-decoration:none;display:grid;gap:10px}
+.lines a:hover{background:#1a1816}
+.lines img{aspect-ratio:16/10;object-fit:cover;width:100%}
+/* split */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;counter-reset:s}
+.steps div{border-top:1px solid var(--gold);padding-top:16px}
+.steps h3{font-size:19px;margin-bottom:6px}
+/* product */
+.pd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:860px){.pd{grid-template-columns:1fr}}
+.gal{display:grid;gap:12px}
+.gal .main{background:var(--wall);aspect-ratio:1;overflow:hidden}
+.gal .main img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;gap:10px;overflow-x:auto}
+.thumbs button{flex:none;width:84px;height:84px;padding:0;border:1px solid var(--line);background:var(--wall);cursor:pointer}
+.thumbs button.on{border:2px solid var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.buy{position:sticky;top:96px;display:grid;gap:18px}
+.price{font:500 30px/1 Jost,sans-serif}
+.price small{font:14px Manrope,sans-serif;color:var(--mute)}
+.ed{display:flex;gap:10px;align-items:center;font-size:15px}
+.dots{display:flex;gap:3px;flex-wrap:wrap;max-width:300px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.dots i.sold{background:var(--line)}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:10px;align-items:center;min-height:44px;border:1px solid var(--line);padding:0 14px;cursor:pointer;background:var(--paper)}
+.opts input{accent-color:var(--ink);width:18px;height:18px}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;min-height:28px;list-style-position:outside}
+details p,details ul{margin-top:10px}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:38%;font-weight:500;color:var(--mute)}
+.drawing{background:#fff;border:1px solid var(--line)}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:18px}
+.crumb a{color:var(--mute)}
+/* about */
+.quote{font:400 clamp(24px,3vw,34px)/1.3 Jost,sans-serif;max-width:30ch}
+/* contact */
+.form{display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-size:15px}
+.form input,.form select,.form textarea{min-height:48px;border:1px solid var(--line);background:var(--paper);padding:10px 12px;border-radius:2px}
+.form textarea{min-height:130px;resize:vertical}
+.ok{background:#e9e2d2;padding:14px;display:none}
+/* bag */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--paper);z-index:31;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.open{transform:none}.scrim.open{display:block}
+.drawer .hd{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer .bd{flex:1;overflow:auto;padding:20px;display:grid;gap:16px;align-content:start}
+.drawer .ft{padding:20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center}
+.li img{width:72px;height:72px;object-fit:cover;background:var(--wall)}
+.x{min-width:44px;min-height:44px;background:none;border:0;cursor:pointer;font-size:22px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 20px;z-index:40;display:none}
+/* footer */
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:28px}
+footer a{display:block;text-decoration:none;color:#b7ada0;padding:5px 0}
+footer a:hover{color:#fff}
+footer h3{font-size:17px;margin-bottom:8px;color:#fff}
+.sub{display:flex;gap:8px;flex-wrap:wrap}.sub input{flex:1 1 200px;min-height:48px;padding:0 12px;border:1px solid #4a453f;background:#1b1917;color:#fff}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(18px,2.5vw,32px)}
+.cat{text-decoration:none;display:grid;gap:8px}
+.cat .im{aspect-ratio:4/3;overflow:hidden;background:var(--wall);position:relative}
+.cat .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cat:hover .im img{transform:scale(1.04)}
+.cat .st{position:absolute;top:12px;left:12px;background:var(--paper);font-size:13px;padding:3px 10px;border-radius:20px}
+.cat .st.live{background:var(--gold);color:#fff}
+.cat h3{font-size:22px}
+.cx{aspect-ratio:1;position:relative;display:flex;align-items:flex-end;padding:14px}
+.cx .lab{background:rgba(251,250,247,.94);padding:10px 12px;display:grid;gap:2px}
+.cx .lab b{font:500 20px/1.15 Jost,sans-serif}
+.chip{display:flex;gap:6px;flex-wrap:wrap}
+.chip span{font-size:13px;border:1px solid var(--line);padding:2px 8px;border-radius:20px;color:var(--mute)}
+.view{display:none}.view.on{display:block}
+@media(max-width:480px){.brand b{display:none}.bar{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <a class="brand" href="#home" aria-label="AVEMDXB home"><img id="logo" src="img/mark.jpg" alt=""><b id="wordmark">AVEMDXB</b></a>
+  <nav class="main" id="nav">
+   <a href="#shop">Collections</a><a href="#collection">Wall clocks</a><a href="#gifting">Gifting</a><a href="#bespoke">Bespoke</a><a href="#about">The atelier</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="tools">
+   <a class="bagbtn" href="#contact" style="display:inline-flex;align-items:center;text-decoration:none">Enquire</a>
+   <button class="menu" id="menu" aria-label="Menu">Menu</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+ <div class="hero blk">
+  <div class="txt">
+   <p class="mute" style="margin:0">Designed and finished in Dubai</p>
+   <h1>Wall clocks made as objects to keep</h1>
+   <p class="mute">Each AVEMDXB piece is drawn in our Dubai studio, built in small numbered editions and finished by hand. Steel, walnut, brass and stone, with movements made in Germany.</p>
+   <div class="row"><a class="btn gold" href="#collection">Shop wall clocks</a><a class="btn ghost" href="#about">Our atelier</a></div>
+  </div>
+  <div class="pic"><img src="img/keystone.jpg" alt="Keystone clock: brass ring and blueprint-drawn black dial inside an open walnut frame"><a class="tag" href="#keystone">Keystone, walnut and brass</a></div>
+ </div>
+ <div class="band blk" style="padding-top:0"><div class="in facts">
+  <div><b>6</b><span class="mute">designs in the first release</span></div>
+  <div><b>Numbered</b><span class="mute">every clock signed and logged on its back plate</span></div>
+  <div><b>Germany</b><span class="mute">silent sweep quartz movements</span></div>
+  <div><b>Worldwide</b><span class="mute">insured delivery from Dubai</span></div>
+ </div></div>
+
+ <div class="band"><div class="in">
+  <div class="head"><h2>The first release</h2><a href="#collection">All wall clocks</a></div>
+  <div class="grid" id="homegrid"></div>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="in">
+  <div class="head"><h2>Collections</h2><a href="#shop">All categories</a></div>
+  <div class="cats" id="homecats"></div>
+ </div></div>
+
+ <div class="lines" id="lines"></div>
+
+ <div class="band"><div class="in split">
+  <img src="img/lumen-drawing.jpg" alt="Engineering drawing of the Lumen clock: front view, section and edge detail" class="drawing">
+  <div>
+   <h2 style="margin-bottom:18px">Engineered before it is finished</h2>
+   <p>Every design starts as a full set of production drawings: case, dial, hands and the balance of each hand on the movement. Lumen's hands are cut from aluminium and weighed one by one so the German movement runs within its limits for years, not months.</p>
+   <p>Then the craft begins: circular brushing on steel, oiled walnut, hand-set markers and a final run on the test wall before the clock leaves the studio.</p>
+   <a class="btn ghost" href="#lumen">See Lumen in detail</a>
+  </div>
+ </div></div>
+
+ <div class="band blk"><div class="in">
+  <h2 style="margin-bottom:28px">How to own one</h2>
+  <div class="steps">
+   <div><h3>Enquire</h3><p class="mute">Tell us the piece you like and the wall it is for. We reply personally.</p></div>
+   <div><h3>Reserve</h3><p class="mute">We reserve an edition number in your name and confirm the details with you.</p></div>
+   <div><h3>Finish</h3><p class="mute">The studio completes your clock and sends you photos before it leaves.</p></div>
+   <div><h3>Deliver</h3><p class="mute">Insured delivery from Dubai, to the UAE and worldwide.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- COLLECTION -->
+<section class="view" id="v-collection">
+ <div class="band"><div class="in">
+  <div class="head">
+   <div><h1 style="margin-bottom:10px">Wall clocks</h1><p class="mute" style="margin:0">Six designs in three lines, each made in a numbered edition. <a href="#shop">Other categories</a></p></div>
+   <div class="filters" id="filters"></div>
+  </div>
+  <div class="grid" id="colgrid"></div>
+ </div></div>
+ <div class="band blk"><div class="in">
+  <div class="head"><div><h2 style="margin-bottom:8px">Heritage, coming in 2027</h2><p class="mute" style="margin:0">Enamel, carved marble and walnut shaped like the coral stone of old Gulf houses. Register to hear first.</p></div><a class="btn ghost" href="#contact">Register interest</a></div>
+  <div class="grid" id="soon"></div>
+ </div></div>
+</section>
+
+<!-- SHOP -->
+<section class="view" id="v-shop">
+ <div class="band"><div class="in">
+  <div class="head"><div><h1 style="margin-bottom:10px">Collections</h1><p class="mute" style="margin:0">Wall clocks first, and a growing family of objects in the same walnut, brass, marble, leather and enamel.</p></div></div>
+  <div class="cats" id="shopcats"></div>
+ </div></div>
+</section>
+<!-- CATEGORY -->
+<section class="view" id="v-cat"><div id="catv"></div></section>
+
+<!-- PRODUCT -->
+<section class="view" id="v-product"><div class="band"><div class="in" id="pd"></div></div></section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+ <div class="hero blk" style="min-height:auto">
+  <div class="txt"><h1>An atelier for time, in Dubai</h1><p class="mute">AVEMDXB was founded to make wall clocks that sit between designer quartz and the great mechanical houses: original designs, honest materials, and editions small enough that each piece is known by its number.</p></div>
+  <div class="pic"><img src="img/rings.jpg" alt="Rings clock: green dial carved with growth rings in an open walnut frame"></div>
+ </div>
+ <div class="band"><div class="in split">
+  <p class="quote">A clock is the one object in a room that is always working. It should be made like it.</p>
+  <div>
+   <h2 style="margin-bottom:16px">What we promise</h2>
+   <p><b>Original design.</b> Every piece is drawn in-house in Dubai. We do not resell catalogue clocks.</p>
+   <p><b>Real materials.</b> Stainless steel, solid walnut, brass, leather and marble, chosen for how they age.</p>
+   <p><b>Small editions.</b> Each design is made in a numbered run. When it closes, it closes.</p>
+   <p><b>Made to last.</b> German movements, and hands balanced to the movement's limits.</p>
+  </div>
+ </div></div>
+ <div class="band blk"><div class="in">
+  <h2 style="margin-bottom:24px">Bespoke commissions</h2>
+  <div class="split">
+   <p class="mute">For homes, yachts, hotels and clubs we design one-off clocks around a room, a crest or a story. Each commission is quoted on its own, with the timeline agreed when you approve the drawing.</p>
+   <div><a class="btn gold" href="#bespoke">About bespoke</a></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- CONTACT + FAQ -->
+<section class="view" id="v-contact">
+ <div class="band"><div class="in split" style="align-items:start">
+  <div>
+   <h1 style="margin-bottom:16px">Talk to the studio</h1>
+   <p class="mute">Questions on a piece, sizing for your wall, delivery or a commission. We reply personally.</p>
+   <table><tr><th>Email</th><td>hello@avemdxb.com</td></tr><tr><th>Studio</th><td>Dubai, United Arab Emirates. Viewings by appointment.</td></tr></table>
+  </div>
+  <form class="form" id="cform">
+   <label for="cn">Name<input id="cn" name="name" required autocomplete="name"></label>
+   <label for="ce">Email<input id="ce" name="email" type="email" required autocomplete="email"></label>
+   <label for="ct">About<select id="ct" name="about"><option>A clock in the collection</option><option>Heritage line, register interest</option><option>Bespoke commission</option><option>Corporate or Ramadan gifting</option><option>Desk clocks, watch boxes or home objects, register interest</option><option>Something else</option></select></label>
+   <label for="cm">Message<textarea id="cm" name="message"></textarea></label>
+   <button class="btn" type="submit">Send message</button>
+   <div class="ok" id="cok">Preview only: messages are sent once the site is live at avemdxb.com.</div>
+  </form>
+ </div></div>
+ <div class="band blk"><div class="in"><h2 style="margin-bottom:24px">Questions we are often asked</h2><div id="faq"></div></div></div>
+</section>
+</main>
+
+<footer class="band blk" style="border-top:1px solid #2b2825">
+ <div class="in cols">
+  <div><h3 id="fword">AVEMDXB</h3><p class="mute small">Numbered wall clocks, designed and finished in Dubai.</p></div>
+  <div><h3>Collections</h3><a href="#collection">Wall clocks</a><a href="#desk-clocks">Desk and mantel clocks</a><a href="#watch-boxes">Watch boxes and winders</a><a href="#club-pieces">Club pieces</a><a href="#home-objects">Home objects</a><a href="#gifting">Gifting</a></div>
+  <div><h3>Studio</h3><a href="#about">The atelier</a><a href="#bespoke">Bespoke</a><a href="#contact">Contact</a><a href="#contact">Questions</a></div>
+  <div><h3>Letters from the studio</h3><p class="mute small">New editions before anyone else. A few times a year.</p><form class="sub" id="sform"><input id="se" name="email" type="email" placeholder="Your email" aria-label="Your email" required><button class="btn gold">Join</button></form></div>
+ </div>
+ <p class="in mute small" style="margin-top:36px;max-width:1240px">© 2026 AVEMDXB, Dubai · avemdxb.com</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+{
+// Swap the logo here (or upload a new img/mark.jpg). On Shopify this is Theme settings > Logo.
+const BRAND={mark:'img/mark.jpg',name:'AVEMDXB'};
+const AED=3.6725;
+const LINES={Club:'Clocks for the games people love: cloth, dimples, cues and flags.',Studio:'Architecture and material: steel, walnut, brass and leather.',Heritage:'Craft of the region: enamel, carved marble, coral-carved walnut and geometry.'};
+const P=[
+ {id:'lumen',name:'Lumen',line:'Studio',ed:49,img:['lumen','lumen-3d','lumen-drawing'],short:'Brushed steel, perforated white dial',
+  desc:'A spun stainless steel ring around a white dial cut with thousands of fine perforations. Light moves through the dial through the day; the skeleton hands seem to float over it. No glass, no markers, nothing extra.',
+  specs:[['Size','Ø500 mm, 60 mm deep'],['Case','304 stainless steel, spun, circular brushed'],['Dial','Laser-perforated aluminium, matt white'],['Hands','Skeleton, brushed anodised aluminium, balanced by hand'],['Movement','German quartz, silent continuous sweep'],['Weight','4.5 kg'],['Back plate','Engraved with your number, e.g. Nº 07 / 49'],['Edition','49 pieces']]},
+ {id:'rings',name:'Rings',line:'Studio',img:['rings'],short:'Carved growth-ring dial, walnut frame',
+  desc:'A deep green dial carved with the growth rings of a tree, floating inside an open walnut frame on a slim brass hub. A quiet piece for a study or a living room.'},
+ {id:'golf',name:'Golf',line:'Club',img:['golf'],short:'Dimpled dial, walnut green and cup',
+  desc:'A white dimpled dial that reads like a golf ball, crossed flags at twelve, and a walnut green with its own cup at six. Made for the clubhouse, the office and the home of a player.'},
+ {id:'keystone',name:'Keystone',line:'Studio',img:['keystone'],short:'Blueprint dial, brass ring, open walnut frame',
+  desc:'A black dial drawn with an architect\'s construction lines, held in a wide brass ring with walnut markers, suspended in an open walnut frame. For people who build things.'},
+ {id:'saddle',name:'Saddle',line:'Studio',img:['saddle'],short:'Turned walnut, brass mesh, leather markers',
+  desc:'A turned walnut case around a brass mesh dial, with saddle leather markers and slim brass hands. Warm, tactile and calm.'},
+ {id:'snooker',name:'Snooker',line:'Club',img:['snooker'],short:'Table cloth, full set of balls, cue hands',
+  desc:'Real billiard cloth stretched over the dial, a full set of balls as hour markers, and hands turned like cues. Framed in walnut with a brass plaque, numbered.'}
+];
+const SOON=[
+ {name:'Noor',img:'noor',short:'Geometric enamel on brass, dark wood'},
+ {name:'Rukham',img:'rukham',short:'Carved marble, backlit brass ring'},
+ {name:'Murjan',img:'murjan',short:'Carved walnut cells, walnut dial, brushed brass ring'}
+];
+const MAT={walnut:'#6b4428',brass:'#c4a25e',marble:'#e4e0d9',leather:'#9a5c34',cloth:'#256e3f',steel:'#b9bec1',enamel:'#1f4f8f',oak:'#b89268'};
+const CATS=[
+ {id:'collection',name:'Wall clocks',img:'keystone',live:true,short:'The heart of the house. Six numbered designs, available now.'},
+ {id:'desk-clocks',name:'Desk and mantel clocks',img:'meridian',short:'Five designs in walnut, oak, leather and brass, for the desk and the mantel.',
+  intro:'Five clocks for the desk, the study and the mantel. Solid walnut and oak, hand-stitched leather dials and brass hands, each numbered on its base.',
+  items:[['The Meridian','An arch of solid walnut around a tan leather dial, held on brass pins.',['walnut','leather','brass'],'meridian'],['The Cantilever','A leaning dark oak frame holding a black leather dial between two brass bars.',['oak','leather','brass'],'cantilever'],['The Horizon','A walnut block on a brass stand, its dial split between tan leather and brushed brass.',['walnut','leather','brass'],'horizon'],['The Pavilion','An open burl walnut frame with an oxblood leather dial suspended inside.',['walnut','leather','brass'],'pavilion'],['The Monolith','A black oak tower with a navy leather face framed in brass, on a brass plinth.',['oak','leather','brass'],'monolith']]},
+ {id:'watch-boxes',name:'Watch boxes and winders',img:'saddle',pic:'Saddle wall clock',short:'Walnut, saddle leather and brass, for the watches you keep.',
+  intro:'A collector who chooses a clock carefully chooses where his watches sleep just as carefully. Solid walnut, hand-stitched saddle leather and solid brass fittings.',
+  items:[['Saddle Six','Walnut box for six watches, saddle leather lining, brass hinges and lock.',['walnut','leather']],['Keystone Winder','A single winder in walnut and brushed brass, drawn with blueprint lines.',['walnut','brass']],['Saddle Roll','A leather travel roll for three watches, stitched by hand.',['leather','brass']]]},
+ {id:'club-pieces',name:'Club pieces',img:'snooker',pic:'Snooker wall clock',short:'Collector pieces for the snooker room, the clubhouse and the study.',
+  intro:'The Club line beyond the clock: objects for the games people love, in the same cloth, walnut and brass.',
+  items:[['Snooker Desk Set','Cloth-lined walnut tray with a full set of balls and a brass plaque.',['cloth','walnut']],['Cue Rack','Walnut wall rack for four cues, with brass fittings and a scoreboard rail.',['walnut','brass']],['Golf Ball Display','Walnut frame holding twelve balls from the courses you have played.',['walnut','oak']],['Golf Desk Set','Dimpled white base, walnut green, brass flag and pen.',['steel','walnut']]]},
+ {id:'home-objects',name:'Home objects',img:'murjan',pic:'Murjan clock, coming 2027',short:'Trays, bookends and mirrors that sit beside our clocks.',
+  intro:'Pieces for the rest of the room, made by the same hands: carved walnut, marble with brass, and geometry from the region.',
+  items:[['Murjan Tray','A serving tray carved from solid walnut into open coral cells.',['walnut','walnut']],['Rukham Bookends','A pair of marble blocks with inset brass rings.',['marble','brass']],['Noor Mirror','A round mirror framed in geometric enamel on brass.',['enamel','brass']]]},
+ {id:'gifting',name:'Gifting',img:'noor',pic:'Noor wall clock, coming 2027',short:'Corporate gifts and Ramadan and Eid sets, engraved and boxed.',
+  intro:'Engraved desk clocks and gift sets for clients, teams and family. We engrave names, dates and logos, box each piece and deliver across the UAE and abroad.',
+  items:[['Executive Desk Clock','A desk clock engraved with your company mark and a personal line.',['steel','brass']],['Ramadan and Eid Set','A Noor desk clock with a walnut tray, gift boxed with a handwritten card.',['enamel','walnut']],['Team Edition','A numbered run for your company, each back engraved with the recipient\'s name.',['walnut','brass']]],
+  cta:['Ask for a gifting quote','#contact']},
+ {id:'bespoke',name:'Bespoke',img:'rukham',pic:'Rukham wall clock, coming 2027',short:'One-off clocks for villas, yachts, hotels and clubs.',
+  intro:'For homes, yachts, hotels and clubs we design one-off clocks around a room, a crest or a story. Each commission is quoted on its own, with the timeline agreed when you approve the drawing.',
+  items:[['Villas and residences','A clock drawn for one wall, in the materials of the room.',['marble','brass']],['Yachts','Light, secured pieces in marine-grade finishes.',['steel','oak']],['Hotels and clubs','Lobby and bar clocks carrying your crest or story.',['walnut','brass']]],
+  cta:['Start a commission','#contact']}
+];
+const FAQ=[
+ ['How do I buy a piece?','Write to us through the form below or by email. We confirm availability, reserve your edition number and arrange payment and delivery with you. An online store is coming.'],
+ ['Do you make more than wall clocks?','Yes. Desk clocks, watch boxes, club pieces, home objects and gift sets are in development. Register interest and we will write when each is ready.'],
+ ['Where do you deliver?','Worldwide from Dubai, insured and packed in a fitted crate. Inside the UAE we can deliver and hang the clock for you.'],
+ ['Is it hard to hang?','Each clock comes with a wall bracket, fixings and a paper template.'],
+ ['Can I choose my number?','Ask when you enquire. If your number is still free in the edition, we reserve it for you.'],
+ ['Do you make one-off clocks?','Yes. Write to us with the room or the story and we will propose a design.']
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pending='';
+$('#logo').src=BRAND.mark;$('#wordmark').textContent=BRAND.name;$('#fword').textContent=BRAND.name;
+
+const card=p=>`<a class="card" href="#${p.id}"><div class="im"><img loading="lazy" src="img/${p.img[0]}.jpg" alt="${esc(p.name)} clock"></div><div class="t"><h3>${esc(p.name)}</h3></div><span class="s">${esc(p.short)}</span><span><span class="badge">${p.line}</span></span></a>`;
+let filt='All';
+function grids(){
+ $('#homegrid').innerHTML=P.slice(0,3).map(card).join('');
+ $('#filters').innerHTML=['All','Studio','Club'].map(f=>`<button class="${f===filt?'on':''}" data-f="${f}">${f}</button>`).join('');
+ $('#colgrid').innerHTML=P.filter(p=>filt==='All'||p.line===filt).map(card).join('');
+ $('#soon').innerHTML=SOON.map(s=>`<div class="card"><div class="im"><img loading="lazy" src="img/${s.img}.jpg" alt="${s.name} clock"></div><div class="t"><h3>${s.name}</h3><span class="mute">2027</span></div><span class="s" style="color:#b7ada0">${s.short}</span></div>`).join('');
+ $('#lines').innerHTML=Object.entries(LINES).map(([k,v])=>{const im=k==='Heritage'?SOON[0].img:k==='Club'?'snooker':'saddle';return `<a href="#collection" data-line="${k}"><img loading="lazy" src="img/${im}.jpg" alt=""><h3 style="color:#fff">${k}</h3><span class="mute small">${v}</span></a>`}).join('');
+}
+function product(p){
+ const sold=p.ed?p.ed-p.left:0;
+ const specs=p.specs||[['Line',p.line],['Movement','German quartz, silent sweep'],['Size and weight','Confirmed with the first production sample']];
+ $('#pd').innerHTML=`<div class="crumb"><a href="#collection">Wall clocks</a> / ${esc(p.line)} / ${esc(p.name)}</div>
+ <div class="pd"><div class="gal"><div class="main"><img id="gmain" src="img/${p.img[0]}.jpg" alt="${esc(p.name)} clock"></div>${p.img.length>1?`<div class="thumbs">${p.img.map((m,i)=>`<button class="${i?'':'on'}" data-img="${m}" aria-label="View ${i+1}"><img src="img/${m}.jpg" alt=""></button>`).join('')}</div>`:''}</div>
+ <div class="buy"><span class="badge" style="justify-self:start">${esc(p.line)} line</span><h1>${esc(p.name)}</h1>
+ <div class="ed">${p.ed?`Numbered edition of ${p.ed}`:'Numbered edition'} · Designed and finished in Dubai</div>
+ <p>${esc(p.desc)}</p>
+ <a class="btn" id="add" href="#contact" data-piece="${esc(p.name)}" style="width:100%">Enquire about ${esc(p.name)}</a>
+ <div><details open><summary>Specifications</summary><table>${specs.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table></details>
+ <details><summary>Delivery</summary><p>Insured delivery from Dubai in a fitted crate, worldwide. In the UAE we can deliver and hang it for you.</p></details>
+ <details><summary>Care</summary><p>Dust with a dry microfibre cloth. Keep out of direct sun and away from damp walls. Change the battery once a year.</p></details></div>
+ </div></div>
+ <div style="margin-top:clamp(40px,6vw,80px)"><div class="head"><h2>You may also like</h2></div><div class="grid">${P.filter(x=>x.id!==p.id).slice(0,3).map(card).join('')}</div></div>`;
+ $('#add').onclick=()=>{pending=p.name};
+ document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{$('#gmain').src='img/'+b.dataset.img+'.jpg';document.querySelectorAll('.thumbs button').forEach(x=>x.classList.toggle('on',x===b))});
+}
+const catCard=c=>`<a class="cat" href="#${c.id}"><div class="im"><img loading="lazy" src="img/${c.img}.jpg" alt=""><span class="st ${c.live?'live':''}">${c.live?'By enquiry now':c.id==='bespoke'||c.id==='gifting'?'By enquiry':'Coming soon'}</span></div><h3>${esc(c.name)}</h3><span class="s mute">${esc(c.short)}</span>${c.pic?`<span class="small mute">Pictured: ${esc(c.pic)}</span>`:''}</a>`;
+function cats(){$('#homecats').innerHTML=CATS.filter(c=>c.id!=='bespoke').map(catCard).join('');$('#shopcats').innerHTML=CATS.map(catCard).join('')}
+function catPage(c){
+ const svc=c.id==='bespoke'||c.id==='gifting';
+ $('#catv').innerHTML=`<div class="hero blk" style="min-height:auto"><div class="txt"><p class="mute" style="margin:0"><a href="#shop">Collections</a> / ${esc(c.name)}</p><h1>${esc(c.name)}</h1><p class="mute">${esc(c.intro)}</p><div class="row"><a class="btn gold" href="${c.cta?c.cta[1]:'#contact'}">${c.cta?c.cta[0]:'Register interest'}</a></div></div><div class="pic"><img src="img/${c.img}.jpg" alt="">${c.pic?`<span class="tag">Pictured: ${esc(c.pic)}</span>`:''}</div></div>
+ <div class="band"><div class="in"><div class="head"><div><h2 style="margin-bottom:8px">${svc?'What we make':c.items[0][3]?'Coming soon':'In development'}</h2><p class="mute" style="margin:0">${svc?'Each piece is designed with you. Prices are quoted per project.':c.items[0][3]?'Shown as design renders.':'Concept pieces. Designs and photos follow as each one is made.'}</p></div></div>
+ <div class="grid">${c.items.map(([n,d,m,im])=>im?`<div class="card"><div class="im"><img loading="lazy" src="img/${im}.jpg" alt="${esc(n)} desk clock"></div><div class="t"><h3>${esc(n)}</h3><span class="mute">Coming soon</span></div><span class="s">${esc(d)}</span><div class="chip">${m.map(x=>`<span>${x}</span>`).join('')}</div></div>`:`<div class="card"><div class="cx" style="background:linear-gradient(135deg,${MAT[m[0]]} 0 58%,${MAT[m[1]]} 58% 100%)"><div class="lab"><b>${esc(n)}</b><span class="small mute">${svc?'By enquiry':'Concept'}</span></div></div><span class="s">${esc(d)}</span><div class="chip">${[...new Set(m)].map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('')}</div></div></div>`;
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3200)}
+function route(){
+ const h=(location.hash||'#home').slice(1);
+ const p=P.find(x=>x.id===h);
+ const c=CATS.find(x=>x.id===h&&x.id!=='collection');
+ const v=p?'product':c?'cat':(['home','shop','collection','about','contact'].includes(h)?h:'home');
+ if(c)catPage(c);
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+ if(p)product(p);
+ if(h==='contact'&&pending){$('#cm').value='I would like to know more about '+pending+'.';pending=''}
+ $('#nav').classList.remove('open');
+ window.scrollTo(0,0);
+}
+$('#faq').innerHTML=FAQ.map(f=>`<details><summary>${esc(f[0])}</summary><p class="mute">${esc(f[1])}</p></details>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;grids()}});
+$('#lines').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.dataset.line!=='Heritage')filt=a.dataset.line;grids()});
+$('#menu').onclick=()=>$('#nav').classList.toggle('open');
+const live=/avemdxb\.com$|github\.io$/.test(location.hostname);
+const mail=(sub,body)=>{location.href='mailto:hello@avemdxb.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)};
+$('#cform').addEventListener('submit',e=>{e.preventDefault();if(!live){$('#cok').style.display='block';return}
+ mail('Enquiry: '+$('#ct').value,$('#cm').value+'\n\n'+$('#cn').value+'\n'+$('#ce').value);
+ $('#cok').textContent='Your email app should open with the message ready to send. If it does not, write to hello@avemdxb.com.';$('#cok').style.display='block'});
+$('#sform').addEventListener('submit',e=>{e.preventDefault();if(!live){toast('Preview only: sign-ups work once the site is live.');return}mail('Add me to Letters from the studio',$('#se').value)});
+window.addEventListener('hashchange',route);
+grids();cats();route();
+}
+</script>
+</body>
+</html>
