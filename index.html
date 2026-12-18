@@ -285,7 +285,7 @@ footer h3{font-size:17px;margin-bottom:8px;color:#fff}
   <div>
    <h1 style="margin-bottom:16px">Talk to the studio</h1>
    <p class="mute">Questions on a piece, sizing for your wall, delivery or a commission. We reply personally.</p>
-   <table><tr><th>Email</th><td>hello@avemdxb.com</td></tr><tr><th>Studio</th><td>Dubai, United Arab Emirates. Viewings by appointment.</td></tr></table>
+   <table><tr><th>Email</th><td>ab@aeasdesign.com</td></tr><tr><th>Studio</th><td>Dubai, United Arab Emirates. Viewings by appointment.</td></tr></table>
   </div>
   <form class="form" id="cform">
    <label for="cn">Name<input id="cn" name="name" required autocomplete="name"></label>
@@ -428,10 +428,10 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('#lines').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.dataset.line!=='Heritage')filt=a.dataset.line;grids()});
 $('#menu').onclick=()=>$('#nav').classList.toggle('open');
 const live=/avemdxb\.com$|github\.io$/.test(location.hostname);
-const mail=(sub,body)=>{location.href='mailto:hello@avemdxb.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)};
+const mail=(sub,body)=>{location.href='mailto:ab@aeasdesign.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)};
 $('#cform').addEventListener('submit',e=>{e.preventDefault();if(!live){$('#cok').style.display='block';return}
  mail('Enquiry: '+$('#ct').value,$('#cm').value+'\n\n'+$('#cn').value+'\n'+$('#ce').value);
- $('#cok').textContent='Your email app should open with the message ready to send. If it does not, write to hello@avemdxb.com.';$('#cok').style.display='block'});
+ $('#cok').textContent='Your email app should open with the message ready to send. If it does not, write to ab@aeasdesign.com.';$('#cok').style.display='block'});
 $('#sform').addEventListener('submit',e=>{e.preventDefault();if(!live){toast('Preview only: sign-ups work once the site is live.');return}mail('Add me to Letters from the studio',$('#se').value)});
 window.addEventListener('hashchange',route);
 grids();cats();route();
